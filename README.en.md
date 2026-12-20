@@ -153,7 +153,7 @@ guide in the WSL terminal).
 | MySQL | 8 | the audit history | `mysql --version` |
 | LXRAY | 1.4 or later | the audit | `lxray version` |
 
-Complete example on Ubuntu 24.04:
+Complete example on Ubuntu 24.04, the system on which this whole guide was run:
 
 ```bash
 sudo apt update
