@@ -168,6 +168,10 @@ On RHEL, Oracle Linux, AlmaLinux or Rocky: `sudo dnf install -y git java-17-open
 then `sudo systemctl enable --now mysqld`. For Node.js, follow the
 [official download page](https://nodejs.org/en/download).
 
+This guide was run end to end on Ubuntu 24.04. It has not yet been run on the other systems: on
+the RHEL family, check the package names above; on Debian, the stock repository ships MariaDB
+instead of MySQL; on Windows, WSL has not been tried.
+
 LXRAY is installed in step 2 below.
 
 ## Step-by-step installation
