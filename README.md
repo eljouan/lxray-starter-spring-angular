@@ -136,7 +136,7 @@ suivez tout le guide dans le terminal WSL).
 |---|---|---|---|
 | Git | récente | récupérer le projet | `git --version` |
 | Java (JDK) | 17 ou plus | Spring Boot. Maven est fourni (`mvnw`) | `java -version` |
-| Node.js | 24.15 ou plus (ou 22.22.3 et plus en version 22) | Angular 22 et le service LXRAY | `node -v` |
+| Node.js | 24 LTS à partir de 24.15 (ou 22 LTS à partir de 22.22.3) | Angular 22 et le service LXRAY | `node -v` |
 | MySQL | 8 | l'historique des audits | `mysql --version` |
 | LXRAY | 1.4 ou plus | l'audit | `lxray version` |
 
@@ -228,14 +228,14 @@ cd backend
 Au premier lancement, Maven se télécharge avec les bibliothèques du projet : comptez quelques
 minutes. L'API est prête quand la ligne `Started LxrayStarterApplication` s'affiche.
 
-Vérifiez dans un autre terminal :
+Vérifiez depuis le troisième terminal, avant d'y lancer Angular :
 
 ```bash
 curl http://localhost:8080/api/serveur/sante
 ```
 
 La réponse est un texte JSON qui commence par `{"serveur":"...`. Le premier appel lance un audit :
-comptez de 10 à 30 secondes.
+comptez de 10 à 30 secondes avec le profil par défaut.
 
 ### Étape 7 : lancer l'écran Angular (terminal 3)
 
@@ -279,8 +279,9 @@ Quand vous ouvrez la page « Santé du serveur », voici le chemin, fichier par 
    `ServiceLxray`, puis fait enregistrer l'audit par `HistoriqueAudits`.
 4. `backend/.../serveur/ServiceLxray.java` : appel `GET http://127.0.0.1:4100/sante`, avec le
    jeton dans l'en-tête `X-Lxray-Token`.
-5. `lxray-service/serveur.js` : vérifie le jeton, lance `lxray.audit()` du paquet `@ejouan/lxray`,
-   garde le résultat dix minutes, et renvoie un résumé.
+5. `lxray-service/serveur.js` : vérifie le jeton, lit le dernier audit root s'il existe
+   (`lxray.readLatest()`), sinon lance un audit (`lxray.audit()`), garde le résultat dix minutes,
+   et renvoie un résumé.
 6. Le résumé remonte : Spring Boot l'enregistre dans MySQL (`audit/Audit.java`) et le renvoie à
    Angular, qui l'affiche (`sante-serveur.html`).
 
@@ -332,7 +333,7 @@ jamais root.
 | `Communications link failure` | MySQL est arrêté | `sudo systemctl start mysql` (`mysqld` sur RHEL) |
 | `LXRAY is not installed on this machine` | LXRAY n'est pas installé | refaites l'étape 2 |
 | `./mvnw: Permission denied` | le droit d'exécution a été perdu (archive ZIP) | `chmod +x mvnw`, ou `sh mvnw spring-boot:run` |
-| `npm start` refuse la version de Node.js | Angular 22 demande Node.js 24.15 ou plus (ou 22.22.3 et plus en version 22) | installez la version 24 LTS la plus récente |
+| `npm start` refuse la version de Node.js | Angular 22 demande Node.js 24 LTS à partir de 24.15 (ou 22 LTS à partir de 22.22.3) | installez la version 24 LTS la plus récente |
 | La page reste vide depuis un autre poste | Angular et l'API n'écoutent que sur la machine | utilisez le tunnel SSH de l'étape 8 |
 | La mention « audit partiel » | LXRAY n'a pas les droits root | c'est normal ; voir le chapitre précédent |
 
