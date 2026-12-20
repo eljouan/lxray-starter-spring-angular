@@ -144,7 +144,7 @@ Exemple complet sur Ubuntu 24.04 :
 
 ```bash
 sudo apt update
-sudo apt install -y git curl openjdk-17-jdk mysql-server
+sudo apt install -y git curl openjdk-17-jdk-headless mysql-server
 
 # Node.js 24, depuis le dépôt NodeSource
 curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
