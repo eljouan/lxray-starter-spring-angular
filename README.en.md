@@ -10,6 +10,8 @@ By **El Mehdi Jouan**, Senior System Administrator · [eljouan.com](https://eljo
 
 *Version française : [README.md](README.md)*
 
+![The "Santé du serveur" (server health) page: score, letter grade, counters and issues to fix](docs/sante-serveur.png)
+
 ## Contents
 
 1. [What the project does](#what-the-project-does)
@@ -34,6 +36,14 @@ By **El Mehdi Jouan**, Senior System Administrator · [eljouan.com](https://eljo
 - **"Refaire l'audit" button** (Run the audit again): starts a new audit right away.
 - **"Historique" page** (History): every audit is kept in MySQL, so you can see whether the
   server's health is improving or getting worse.
+
+![The "Historique" (history) page: the audits kept in MySQL](docs/historique.png)
+
+The "Rapport complet" (full report) button opens the LXRAY report:
+
+![The full LXRAY audit report](docs/rapport.png)
+
+The screenshots come from a test virtual machine, "demo-server".
 
 ## How it is built
 
@@ -73,6 +83,7 @@ lxray-starter-spring-angular/
 ├── LICENSE                       MIT license of the starter pack
 ├── .gitattributes                same line endings on every system
 ├── .gitignore                    what Git does not keep (node_modules, target, dist...)
+├── docs/                         the screenshots of this guide
 │
 ├── base-de-donnees/
 │   └── 01-creer-base.sql         creates the MySQL database and its user
@@ -239,7 +250,7 @@ curl http://localhost:8080/api/serveur/sante
 ```
 
 The response is JSON text that starts with `{"serveur":"...`. The first call starts an audit:
-allow 10 to 30 seconds with the default profile.
+allow 10 to 40 seconds with the default profile.
 
 ### Step 7: start the Angular front end (terminal 3)
 

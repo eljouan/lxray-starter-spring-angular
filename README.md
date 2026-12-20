@@ -8,6 +8,8 @@ Par **El Mehdi Jouan**, Senior System Administrator · [eljouan.com](https://elj
 
 *English version: [README.en.md](README.en.md)*
 
+![Page « Santé du serveur » : la note, la lettre, les compteurs et les problèmes à corriger](docs/sante-serveur.png)
+
 ## Sommaire
 
 1. [Ce que fait le projet](#ce-que-fait-le-projet)
@@ -32,6 +34,14 @@ Par **El Mehdi Jouan**, Senior System Administrator · [eljouan.com](https://elj
 - **Bouton « Refaire l'audit »** : relance un audit tout de suite.
 - **Page « Historique »** : chaque audit est gardé dans MySQL, pour voir si la santé du serveur
   s'améliore ou se dégrade.
+
+![Page « Historique » : les audits gardés dans MySQL](docs/historique.png)
+
+Le bouton « Rapport complet » ouvre le rapport de LXRAY :
+
+![Le rapport d'audit complet de LXRAY](docs/rapport.png)
+
+Les captures viennent d'une machine virtuelle de test, « demo-server ».
 
 ## Comment c'est construit
 
@@ -71,6 +81,7 @@ lxray-starter-spring-angular/
 ├── LICENSE                       licence MIT du starter pack
 ├── .gitattributes                mêmes fins de ligne sur tous les systèmes
 ├── .gitignore                    ce que Git ne garde pas (node_modules, target, dist...)
+├── docs/                         les captures d'écran de ce guide
 │
 ├── base-de-donnees/
 │   └── 01-creer-base.sql         crée la base MySQL et son utilisateur
@@ -235,7 +246,7 @@ curl http://localhost:8080/api/serveur/sante
 ```
 
 La réponse est un texte JSON qui commence par `{"serveur":"...`. Le premier appel lance un audit :
-comptez de 10 à 30 secondes avec le profil par défaut.
+comptez de 10 à 40 secondes avec le profil par défaut.
 
 ### Étape 7 : lancer l'écran Angular (terminal 3)
 
