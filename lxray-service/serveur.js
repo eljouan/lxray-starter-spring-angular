@@ -37,10 +37,9 @@ const PORT = Number(process.env.LXRAY_SERVICE_PORT || 4100);
 
 /**
  * Adresse d'écoute. 127.0.0.1 = cette machine seulement : personne d'autre
- * sur le réseau ne peut appeler le service. Dans un conteneur Docker, mettez
- * 0.0.0.0 et publiez le port sur 127.0.0.1 de l'hôte.
+ * sur le réseau ne peut appeler le service.
  */
-const ADRESSE = process.env.LXRAY_SERVICE_ADRESSE || '127.0.0.1';
+const ADRESSE = '127.0.0.1';
 
 /** Secret partagé avec Spring Boot : sans lui, le service refuse de répondre. */
 const JETON = process.env.LXRAY_SERVICE_TOKEN || '';

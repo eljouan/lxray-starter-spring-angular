@@ -8,8 +8,6 @@ Par **El Mehdi Jouan**, Senior System Administrator · [eljouan.com](https://elj
 
 *English version: [README.en.md](README.en.md)*
 
-![Page « Santé du serveur » : la note, la lettre, les compteurs et les problèmes à corriger](docs/sante-serveur.png)
-
 ## Sommaire
 
 1. [Ce que fait le projet](#ce-que-fait-le-projet)
@@ -28,19 +26,17 @@ Par **El Mehdi Jouan**, Senior System Administrator · [eljouan.com](https://elj
 ## Ce que fait le projet
 
 - **Page « Santé du serveur »** : la note LXRAY sur 100, la lettre (A à F), où tourne le serveur
-  (machine physique, machine virtuelle, conteneur, cloud et type d'instance), et la liste des
-  problèmes à corriger, chacun avec sa correction.
+  (machine physique, machine virtuelle, cloud et type d'instance), et la liste des problèmes à
+  corriger, chacun avec sa correction.
 - **Bouton « Rapport complet »** : le rapport d'audit HTML de LXRAY, dans un nouvel onglet.
 - **Bouton « Refaire l'audit »** : relance un audit tout de suite.
 - **Page « Historique »** : chaque audit est gardé dans MySQL, pour voir si la santé du serveur
   s'améliore ou se dégrade.
 
-![Page « Historique » : les audits gardés dans MySQL](docs/historique.png)
-
 ## Comment c'est construit
 
 ```
- Navigateur                Votre serveur Linux
+ Navigateur                Votre machine Linux
  ┌──────────┐   HTTP    ┌──────────────┐   HTTP (127.0.0.1)   ┌───────────────┐
  │ Angular  │ ───────▶  │ Spring Boot  │ ──────────────────▶  │ lxray-service │ ──▶ LXRAY
  │  :4200   │           │    :8080     │   + jeton secret     │ (Node.js)     │
@@ -73,20 +69,16 @@ lxray-starter-spring-angular/
 ├── README.md                     ce guide, en français
 ├── README.en.md                  le même guide, en anglais
 ├── LICENSE                       licence MIT du starter pack
-├── docker-compose.yml            la base MySQL, et le service LXRAY en conteneur (profil « essai »)
-├── .gitattributes                mêmes fins de ligne sous Windows, macOS et Linux
+├── .gitattributes                mêmes fins de ligne sur tous les systèmes
 ├── .gitignore                    ce que Git ne garde pas (node_modules, target, dist...)
-├── docs/                         les captures d'écran de ce guide
 │
 ├── base-de-donnees/
-│   └── 01-creer-base.sql         crée la base et son utilisateur, quand on n'utilise pas Docker
+│   └── 01-creer-base.sql         crée la base MySQL et son utilisateur
 │
 ├── lxray-service/                1. LE SERVICE LXRAY (Node.js) : il fait auditer le serveur
 │   ├── serveur.js                tout le service, en un seul fichier commenté
 │   ├── package.json              une seule dépendance : @ejouan/lxray
-│   ├── package-lock.json         les versions exactes installées par npm
-│   ├── Dockerfile                le même service dans un conteneur, LXRAY compris
-│   └── .dockerignore
+│   └── package-lock.json         les versions exactes installées par npm
 │
 ├── backend/                      2. L'API SPRING BOOT (Java 17)
 │   ├── pom.xml                   les dépendances Maven : web, JPA, MySQL
@@ -128,31 +120,47 @@ lxray-starter-spring-angular/
                 └── historique/                  la page « Historique » (.ts, .html, .css)
 ```
 
+À retenir : **trois dossiers, trois programmes**. `lxray-service` fait l'audit, `backend` le sert
+et le garde, `frontend` l'affiche.
+
 Le code est écrit et commenté en français, avec des noms simples : `sante`, `historique`, `jeton`,
 `serveur`, `rapport`. Chaque fichier commence par une ligne qui dit à quoi il sert.
 
 ## Ce qu'il faut installer
 
+LXRAY audite Linux : tout le projet s'installe donc sur **une machine Linux**. Cela peut être
+votre poste sous Linux, une machine virtuelle, un serveur, ou WSL sous Windows (dans ce cas,
+suivez tout le guide dans le terminal WSL).
+
 | Outil | Version | Pour quoi | Vérifier |
 |---|---|---|---|
 | Git | récente | récupérer le projet | `git --version` |
 | Java (JDK) | 17 ou plus | Spring Boot. Maven est fourni (`mvnw`) | `java -version` |
-| Node.js | 24 LTS (ou 22.22.3 et plus) | Angular 22 et le service LXRAY | `node -v` |
-| Docker | récente | la base MySQL, et l'essai sur un poste | `docker compose version` |
-| LXRAY | 1.4 ou plus | l'audit, sur un vrai serveur Linux | `lxray version` |
+| Node.js | 24.15 ou plus (ou 22.22.3 et plus en version 22) | Angular 22 et le service LXRAY | `node -v` |
+| MySQL | 8 | l'historique des audits | `mysql --version` |
+| LXRAY | 1.4 ou plus | l'audit | `lxray version` |
 
-Deux remarques :
+Exemple complet sur Ubuntu 24.04 :
 
-- **LXRAY tourne sur Linux** (Debian, Ubuntu, RHEL, Oracle Linux, AlmaLinux, Rocky, Fedora,
-  openSUSE...). Sur un poste Windows ou macOS, prenez le chemin A ci-dessous : le service LXRAY
-  tourne dans un conteneur Docker, vous n'avez pas à installer LXRAY.
-- **Sans Docker**, il faut un MySQL 8 installé : le script `base-de-donnees/01-creer-base.sql`
-  crée la base.
+```bash
+sudo apt update
+sudo apt install -y git curl openjdk-17-jdk mysql-server
+
+# Node.js 24, depuis le dépôt NodeSource
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
+sudo apt install -y nodejs
+```
+
+Sur RHEL, Oracle Linux, AlmaLinux ou Rocky : `sudo dnf install -y git java-17-openjdk-devel mysql-server`,
+puis `sudo systemctl enable --now mysqld`. Pour Node.js, suivez la
+[page de téléchargement officielle](https://nodejs.org/fr/download).
+
+LXRAY s'installe à l'étape 2 ci-dessous.
 
 ## Installation pas à pas
 
-Comptez dix minutes. Il faut trois terminaux, qui restent ouverts : un pour le service LXRAY
-(chemin B seulement), un pour Spring Boot, un pour Angular.
+Il faut trois terminaux, qui restent ouverts : un pour le service LXRAY, un pour Spring Boot,
+un pour Angular.
 
 ### Étape 1 : récupérer le projet
 
@@ -161,104 +169,60 @@ git clone https://github.com/eljouan/lxray-starter-spring-angular.git
 cd lxray-starter-spring-angular
 ```
 
-Sous Windows, clonez dans un dossier au nom simple, par exemple `C:\projets` : `mvnw.cmd`
-n'aime pas les parenthèses ni les caractères spéciaux dans le chemin.
+### Étape 2 : installer LXRAY
 
-### Étape 2 : choisir un secret
+```bash
+# Debian, Ubuntu
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://eljouan.com/upstream/packages/jouan.gpg | sudo tee /etc/apt/keyrings/jouan.gpg >/dev/null
+curl -fsSL https://eljouan.com/upstream/packages/jouan.sources | sudo tee /etc/apt/sources.list.d/jouan.sources >/dev/null
+sudo apt update && sudo apt install -y lxray
+```
+
+```bash
+# RHEL, Oracle Linux, AlmaLinux, Rocky, Fedora
+sudo curl -fsSL -o /etc/yum.repos.d/jouan.repo https://eljouan.com/upstream/packages/jouan.repo
+sudo dnf install -y lxray
+```
+
+Vérifiez : `lxray version` répond `lxray 1.4.0` ou plus.
+
+### Étape 3 : créer la base MySQL
+
+Le script crée la base `lxray_starter` et son utilisateur `lxray_app` :
+
+```bash
+sudo mysql < base-de-donnees/01-creer-base.sql
+```
+
+Le mot de passe de `lxray_app` est écrit dans le script : `ChangezMoi_2026!`. Pour un essai,
+gardez-le. Sinon, changez-le dans le script avant de le lancer.
+
+### Étape 4 : choisir un secret
 
 Le service LXRAY ne répond qu'à celui qui connaît ce secret. Choisissez une longue suite de
-caractères et donnez **la même** à chaque terminal :
+caractères. Vous la donnerez à deux terminaux : celui du service LXRAY et celui de Spring Boot.
+
+### Étape 5 : lancer le service LXRAY (terminal 1)
 
 ```bash
-export LXRAY_SERVICE_TOKEN="remplacez-moi-par-un-long-secret"     # Linux, macOS
+export LXRAY_SERVICE_TOKEN="remplacez-moi-par-un-long-secret"
+cd lxray-service
+npm install
+npm start
 ```
 
-```powershell
-$env:LXRAY_SERVICE_TOKEN = "remplacez-moi-par-un-long-secret"     # Windows PowerShell
-```
+Il répond : `Service LXRAY prêt sur http://127.0.0.1:4100 (profil quick)`.
 
-### Étape 3 : la base MySQL et le service LXRAY
+### Étape 6 : lancer l'API Spring Boot (terminal 2)
 
-Choisissez **un** des deux chemins.
-
-#### Chemin A : essayer sur son poste (Windows, macOS ou Linux), avec Docker
-
-Une seule commande lance la base MySQL et le service LXRAY, chacun dans un conteneur :
-
-```bash
-docker compose --profile essai up -d --build
-```
-
-La première fois, Docker télécharge MySQL et construit l'image du service (deux à trois minutes).
-Vérifiez :
-
-```bash
-docker compose --profile essai ps        # deux conteneurs « running »
-docker compose logs lxray                # « Service LXRAY prêt sur http://0.0.0.0:4100 »
-```
-
-Dans ce mode, LXRAY audite **le conteneur**, pas votre poste : c'est fait pour voir le projet
-fonctionner. Le serveur affiché s'appelle `demo-server`.
-
-#### Chemin B : sur un vrai serveur Linux
-
-1. Installez LXRAY sur le serveur :
-
-   ```bash
-   # Debian, Ubuntu
-   sudo install -d -m 0755 /etc/apt/keyrings
-   curl -fsSL https://eljouan.com/upstream/packages/jouan.gpg | sudo tee /etc/apt/keyrings/jouan.gpg >/dev/null
-   curl -fsSL https://eljouan.com/upstream/packages/jouan.sources | sudo tee /etc/apt/sources.list.d/jouan.sources >/dev/null
-   sudo apt update && sudo apt install lxray
-   ```
-
-   ```bash
-   # RHEL, Oracle Linux, AlmaLinux, Rocky, Fedora
-   sudo curl -fsSL -o /etc/yum.repos.d/jouan.repo https://eljouan.com/upstream/packages/jouan.repo
-   sudo dnf install lxray
-   ```
-
-   `lxray version` doit répondre `lxray 1.4.0` ou plus.
-
-2. Créez la base MySQL, avec Docker :
-
-   ```bash
-   docker compose up -d
-   ```
-
-   ou sans Docker, connecté en root à votre MySQL :
-
-   ```bash
-   sudo mysql < base-de-donnees/01-creer-base.sql
-   ```
-
-3. Lancez le service LXRAY, dans un terminal qui reste ouvert :
-
-   ```bash
-   cd lxray-service
-   npm install
-   npm start
-   ```
-
-   Il répond : `Service LXRAY prêt sur http://127.0.0.1:4100 (profil quick)`.
-
-### Étape 4 : l'API Spring Boot
-
-Dans un nouveau terminal, à la racine du projet. Redonnez le secret de l'étape 2, puis le mot de
-passe de la base (`ChangezMoi_2026!` tant que vous ne l'avez pas changé) :
+À la racine du projet. Redonnez le même secret, puis le mot de passe de la base :
 
 ```bash
 export LXRAY_SERVICE_TOKEN="remplacez-moi-par-un-long-secret"
 export DB_PASSWORD="ChangezMoi_2026!"
 cd backend
 ./mvnw spring-boot:run
-```
-
-```powershell
-$env:LXRAY_SERVICE_TOKEN = "remplacez-moi-par-un-long-secret"
-$env:DB_PASSWORD = "ChangezMoi_2026!"
-cd backend
-.\mvnw.cmd spring-boot:run
 ```
 
 Au premier lancement, Maven se télécharge avec les bibliothèques du projet : comptez quelques
@@ -271,11 +235,9 @@ curl http://localhost:8080/api/serveur/sante
 ```
 
 La réponse est un texte JSON qui commence par `{"serveur":"...`. Le premier appel lance un audit :
-il prend de 10 secondes à 2 minutes.
+comptez de 10 à 30 secondes.
 
-### Étape 5 : l'écran Angular
-
-Dans un troisième terminal :
+### Étape 7 : lancer l'écran Angular (terminal 3)
 
 ```bash
 cd frontend
@@ -283,22 +245,28 @@ npm install
 npm start
 ```
 
-Ouvrez **http://localhost:4200**.
+### Étape 8 : ouvrir la page
 
-### Étape 6 : vérifier que tout marche
+- **Votre machine Linux a un navigateur** (ou vous êtes dans WSL sous Windows) : ouvrez
+  **http://localhost:4200**.
+- **C'est un serveur sans écran** : depuis votre poste, ouvrez un tunnel SSH, puis la même adresse
+  dans votre navigateur.
+
+  ```bash
+  ssh -L 4200:localhost:4200 -L 8080:localhost:8080 utilisateur@adresse-du-serveur
+  ```
+
+  Le tunnel fait arriver les ports 4200 (Angular) et 8080 (Spring Boot) du serveur sur votre poste.
+  Rien n'est ouvert sur Internet.
+
+### Étape 9 : vérifier que tout marche
 
 - La page « Santé du serveur » affiche une note sur 100, une lettre et la liste « À corriger ».
 - Le bouton « Rapport complet » ouvre le rapport LXRAY dans un nouvel onglet.
 - Le bouton « Refaire l'audit » relance un audit, puis la page « Historique » compte une ligne
   de plus.
 
-### Pour tout arrêter
-
-`Ctrl + C` dans chaque terminal, puis :
-
-```bash
-docker compose --profile essai down      # les conteneurs s'arrêtent, l'historique est gardé
-```
+Pour tout arrêter : `Ctrl + C` dans chacun des trois terminaux.
 
 ## Suivre une demande dans le code
 
@@ -333,11 +301,10 @@ Tout se règle par des variables d'environnement, sans toucher au code.
 |---|---|---|
 | `LXRAY_SERVICE_TOKEN` | (obligatoire) | secret partagé entre Spring Boot et le service LXRAY |
 | `DB_PASSWORD` | (obligatoire pour Spring Boot) | mot de passe MySQL de `lxray_app` |
-| `DB_PORT` | `3306` | port MySQL, si 3306 est déjà pris |
+| `DB_PORT` | `3306` | port de MySQL, s'il n'écoute pas sur 3306 |
 | `LXRAY_PROFILE` | `quick` | profondeur de l'audit : `quick`, `standard` ou `full` |
 | `LXRAY_CACHE_MINUTES` | `10` | durée pendant laquelle le service garde le dernier audit |
 | `LXRAY_SERVICE_PORT` | `4100` | port du service LXRAY |
-| `LXRAY_SERVICE_ADRESSE` | `127.0.0.1` | adresse d'écoute du service lancé avec `npm start` |
 | `LXRAY_BINARY` | (aucune) | chemin de `lxray`, s'il n'est pas dans le PATH |
 
 ## Un audit complet, sans donner root à l'application
@@ -357,15 +324,16 @@ jamais root.
 
 | Ce que vous voyez | Cause | Solution |
 |---|---|---|
-| « Définissez la variable LXRAY_SERVICE_TOKEN » dans la page | le secret manque dans le terminal de Spring Boot | refaites l'étape 2 dans ce terminal, puis relancez Spring Boot |
+| « Définissez la variable LXRAY_SERVICE_TOKEN » dans la page | le secret manque dans le terminal de Spring Boot | refaites le `export` de l'étape 6, puis relancez Spring Boot |
 | « Le service LXRAY a répondu 401 » | le secret n'est pas le même des deux côtés | donnez la même valeur au service LXRAY et à Spring Boot |
-| « Le service LXRAY ne répond pas » | le service n'est pas lancé | chemin A : `docker compose --profile essai ps` ; chemin B : `npm start` dans `lxray-service` |
-| « Impossible de joindre l'API Spring Boot » | Spring Boot est arrêté, ou le port 8080 est pris | relancez l'étape 4 et lisez le message d'erreur du terminal |
-| `Access denied for user 'lxray_app'` | `DB_PASSWORD` n'est pas le mot de passe de la base | donnez le bon mot de passe ; avec Docker, il est fixé à la première création de la base |
-| `port is already allocated` ou `Bind for 127.0.0.1:3306 failed` | un MySQL utilise déjà le port 3306 | `DB_PORT=3307 docker compose --profile essai up -d`, puis `DB_PORT=3307` aussi pour Spring Boot |
-| `mvnw.cmd` s'arrête tout de suite sous Windows | parenthèses ou caractères spéciaux dans le chemin du projet | clonez le projet dans un dossier simple, par exemple `C:\projets` |
+| « Le service LXRAY ne répond pas » | le service n'est pas lancé | `npm start` dans `lxray-service` (étape 5) |
+| « Impossible de joindre l'API Spring Boot » | Spring Boot est arrêté, ou le port 8080 est pris | relancez l'étape 6 et lisez le message d'erreur du terminal |
+| `Access denied for user 'lxray_app'` | `DB_PASSWORD` n'est pas le mot de passe de la base | donnez le mot de passe écrit dans `01-creer-base.sql` |
+| `Communications link failure` | MySQL est arrêté | `sudo systemctl start mysql` (`mysqld` sur RHEL) |
+| `LXRAY is not installed on this machine` | LXRAY n'est pas installé | refaites l'étape 2 |
 | `./mvnw: Permission denied` | le droit d'exécution a été perdu (archive ZIP) | `chmod +x mvnw`, ou `sh mvnw spring-boot:run` |
-| `npm start` refuse la version de Node.js | Angular 22 demande Node.js 22.22.3 ou plus | installez Node.js 24 LTS |
+| `npm start` refuse la version de Node.js | Angular 22 demande Node.js 24.15 ou plus (ou 22.22.3 et plus en version 22) | installez la version 24 LTS la plus récente |
+| La page reste vide depuis un autre poste | Angular et l'API n'écoutent que sur la machine | utilisez le tunnel SSH de l'étape 8 |
 | La mention « audit partiel » | LXRAY n'a pas les droits root | c'est normal ; voir le chapitre précédent |
 
 ## Brancher LXRAY dans votre propre projet
