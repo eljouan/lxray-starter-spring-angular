@@ -19,7 +19,7 @@ export interface Probleme {
 export interface Plateforme {
   kind: string | null;          // "bare metal", "virtual machine" ou "container"
   hypervisor: string | null;    // kvm, vmware, hyperv...
-  container: string | null;     // docker, podman, kubernetes...
+  container: string | null;     // type de conteneur, si le serveur en est un
   cloud: string | null;         // oci, azure, aws, gcp... ou null hors cloud
   cloudName: string | null;     // nom complet du cloud
   instanceName: string | null;

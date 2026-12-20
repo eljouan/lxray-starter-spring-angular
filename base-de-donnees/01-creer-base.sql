@@ -3,8 +3,8 @@
 --  Auteur : El Mehdi Jouan - https://eljouan.com
 --
 --  Création de la base et de l'utilisateur de l'application.
---  À exécuter UNE fois, connecté en root (MySQL Workbench ou console mysql).
---  Avec Docker, inutile : docker-compose.yml crée tout seul la base et l'utilisateur.
+--  À exécuter UNE fois, en root :
+--      sudo mysql < base-de-donnees/01-creer-base.sql
 -- ==========================================================
 
 -- 1. La base, en utf8mb4 pour accepter tous les caractères
