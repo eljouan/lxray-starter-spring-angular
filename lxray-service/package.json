@@ -1,0 +1,22 @@
+{
+  "name": "lxray-service",
+  "version": "1.0.0",
+  "description": "Service LXRAY du starter pack Spring Boot + Angular : audite le serveur et donne le résultat à Spring Boot.",
+  "main": "serveur.js",
+  "private": true,
+  "scripts": {
+    "start": "node serveur.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@ejouan/lxray": "^1.4.0"
+  },
+  "author": {
+    "name": "El Mehdi Jouan",
+    "email": "ej@eljouan.com",
+    "url": "https://eljouan.com"
+  },
+  "license": "MIT"
+}

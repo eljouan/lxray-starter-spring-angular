@@ -1,0 +1,7 @@
+# LXRAY Starter - fichiers produits par les outils, jamais livrés
+node_modules/
+backend/target/
+frontend/dist/
+frontend/.angular/
+*.log
+.env

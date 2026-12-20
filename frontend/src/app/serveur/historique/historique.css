@@ -1,0 +1,59 @@
+/*
+ * LXRAY Starter - Spring Boot + Angular
+ * Auteur : El Mehdi Jouan - https://eljouan.com
+ * Page "Historique" : le tableau des audits, comme les tableaux du rapport LXRAY.
+ * Le bloc d'ouverture et les couleurs d'état sont dans styles.css (communs aux deux pages).
+ */
+
+/* Sur un petit écran, le tableau défile de gauche à droite au lieu de déborder */
+.tableau-defilant {
+  overflow-x: auto;
+}
+
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableau th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--texte-pale);
+  border-bottom: 1px solid var(--bordure-forte);
+  padding: 8px 12px 8px 0;
+  white-space: nowrap;
+}
+
+.tableau td {
+  border-bottom: 1px solid var(--bordure);
+  padding: 10px 12px 10px 0;
+  white-space: nowrap;
+}
+
+.tableau tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tableau strong {
+  color: var(--texte-fort);
+}
+
+.tableau .nombre {
+  text-align: right;
+}
+
+/* La lettre dans son petit cadre, de la couleur de l'état */
+.lettre {
+  display: inline-block;
+  min-width: 22px;
+  text-align: center;
+  font-weight: 700;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 1px 4px;
+}

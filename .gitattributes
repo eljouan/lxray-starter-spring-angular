@@ -1,0 +1,12 @@
+# LXRAY Starter - fins de ligne identiques pour tout le monde, quel que soit
+# le système de la personne qui clone le projet.
+* text=auto eol=lf
+
+# Les scripts Windows gardent les fins de ligne Windows
+*.cmd text eol=crlf
+
+# Fichiers binaires : jamais convertis
+*.jar binary
+*.ico binary
+*.png binary
+*.webp binary

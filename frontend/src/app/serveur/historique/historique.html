@@ -1,0 +1,68 @@
+<!--
+  LXRAY Starter - Spring Boot + Angular
+  Auteur : El Mehdi Jouan - https://eljouan.com
+  Page "Historique" : la même présentation que le rapport LXRAY.
+-->
+
+@if (erreur()) {
+  <p class="message erreur">{{ erreur() }}</p>
+}
+
+<!-- Bloc d'ouverture : ce que contient l'historique -->
+<section class="ouverture">
+  <div class="ouverture-haut">
+    <span class="rubrique">Suivi dans le temps</span>
+    <div class="actions">
+      <a class="bouton secondaire" routerLink="/">Santé du serveur</a>
+    </div>
+  </div>
+  <h1>Historique des audits</h1>
+  <p class="sous-titre">Chaque nouvel audit est gardé par Spring Boot dans MySQL, table <code>audits</code>.</p>
+  <dl class="reperes">
+    <div><dt>Audits gardés</dt><dd>{{ audits().length }}</dd></div>
+    @if (dernier(); as audit) {
+      <div><dt>Dernier audit</dt><dd>{{ audit.dateAudit | date: 'dd/MM/yyyy à HH:mm' }}</dd></div>
+      <div><dt>Dernière note</dt><dd>{{ audit.note }} / 100, lettre {{ audit.lettre }}</dd></div>
+      <div><dt>Évolution</dt><dd>{{ evolution() }}</dd></div>
+    }
+  </dl>
+</section>
+
+<!-- Les audits, du plus récent au plus ancien -->
+<section class="carte">
+  <h2>Les 30 derniers audits</h2>
+  <div class="tableau-defilant">
+    <table class="tableau">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Serveur</th>
+          <th class="nombre">Note</th>
+          <th>Lettre</th>
+          <th class="nombre">Critiques</th>
+          <th class="nombre">À surveiller</th>
+          <th class="nombre">Infos</th>
+          <th>Droits</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (audit of audits(); track audit.id) {
+          <tr>
+            <td>{{ audit.dateAudit | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ audit.serveur }}</td>
+            <td class="nombre"><strong>{{ audit.note }}</strong> / 100</td>
+            <td><span [class]="'lettre etat-' + audit.etat">{{ audit.lettre }}</span></td>
+            <td class="nombre">{{ audit.critiques }}</td>
+            <td class="nombre">{{ audit.avertissements }}</td>
+            <td class="nombre">{{ audit.informations }}</td>
+            <td>{{ audit.partiel ? 'sans root (partiel)' : 'root' }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8">Aucun audit pour l'instant : ouvrez la page "Santé du serveur".</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

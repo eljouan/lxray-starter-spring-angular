@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  LXRAY Starter - Spring Boot + Angular
+  Auteur : El Mehdi Jouan, Senior System Administrator - https://eljouan.com
+  (c) 2026 El Mehdi Jouan. Licence : voir le fichier LICENSE du projet.
+
+  pom.xml : la "fiche d'identité" du projet Maven.
+  Il dit à Maven quel projet on construit, en quelle version de Java,
+  et quelles bibliothèques (dépendances) il doit télécharger.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Le "parent" Spring Boot fixe les bonnes versions de toutes les bibliothèques Spring. -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.eljouan</groupId>
+    <artifactId>lxray-starter-api</artifactId>
+    <version>1.0.0</version>
+    <name>lxray-starter-api</name>
+    <description>LXRAY Starter : API Spring Boot qui affiche la santé du serveur mesurée par LXRAY et en garde l'historique dans MySQL</description>
+    <url>https://eljouan.com/upstream/</url>
+
+    <!-- L'auteur du starter pack -->
+    <developers>
+        <developer>
+            <name>El Mehdi Jouan</name>
+            <email>ej@eljouan.com</email>
+            <url>https://eljouan.com</url>
+            <roles>
+                <role>Senior System Administrator</role>
+            </roles>
+        </developer>
+    </developers>
+
+    <licenses>
+        <license>
+            <name>MIT</name>
+            <url>https://opensource.org/license/mit</url>
+        </license>
+    </licenses>
+
+    <properties>
+        <java.version>17</java.version>
+    </properties>
+
+    <dependencies>
+        <!-- Web : serveur Tomcat intégré + contrôleurs REST + conversion JSON -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <!-- Data JPA : Hibernate + Spring Data, pour l'historique des audits sans écrire de SQL -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+
+        <!-- Le pilote (driver) qui sait parler le protocole MySQL -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Rechargement automatique pendant le développement (facultatif) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-devtools</artifactId>
+            <scope>runtime</scope>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Permet "mvn spring-boot:run" et la création d'un .jar exécutable -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

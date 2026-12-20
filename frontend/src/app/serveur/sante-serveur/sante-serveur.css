@@ -1,0 +1,157 @@
+/*
+ * LXRAY Starter - Spring Boot + Angular
+ * Auteur : El Mehdi Jouan - https://eljouan.com
+ * Page "Santé du serveur" : les mêmes blocs que le rapport LXRAY.
+ * Le bloc d'ouverture et les couleurs d'état sont dans styles.css (communs aux deux pages).
+ * Les couleurs vives servent à une seule chose : la gravité.
+ */
+
+/* ---------- Résumé ---------- */
+.resume {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.note .valeur {
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--texte-fort);
+}
+
+.note .sur {
+  font-size: 18px;
+  color: var(--texte-pale);
+  margin-left: 6px;
+}
+
+.verdict {
+  margin: 10px 0 0;
+  font-weight: 600;
+  color: var(--texte-fort);
+}
+
+.lettre {
+  width: 56px;
+  height: 56px;
+  border: 2px solid;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.compteurs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.compteur {
+  padding: 14px 14px 12px;
+  border-top: 3px solid var(--bordure-forte);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texte-discret);
+}
+
+.compteur + .compteur {
+  border-left: 1px solid var(--bordure);
+}
+
+.compteur span {
+  display: block;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--texte-fort);
+}
+
+.compteur.critical { border-top-color: var(--critique); }
+.compteur.warning { border-top-color: var(--avertissement); }
+.compteur.info { border-top-color: var(--information); }
+.compteur.ok { border-top-color: var(--ok); }
+
+.ligne {
+  margin: 0;
+  color: var(--texte-fort);
+}
+
+/* ---------- Problèmes ---------- */
+.probleme {
+  border: 1px solid var(--bordure);
+  border-left: 4px solid var(--bordure-forte);
+  border-radius: 4px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+
+.probleme.critical { border-left-color: var(--critique); }
+.probleme.warning { border-left-color: var(--avertissement); }
+.probleme.info { border-left-color: var(--information); }
+
+.probleme-titre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.probleme h3 {
+  margin: 0;
+  font-size: 15px;
+  color: var(--texte-fort);
+}
+
+.probleme p {
+  margin: 8px 0 0;
+}
+
+.correction {
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 6px 14px;
+}
+
+.correction dt {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texte-discret);
+  padding-top: 2px;
+}
+
+.correction dd {
+  margin: 0;
+}
+
+.etiquette {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 7px;
+  border: 1px solid;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.etiquette.critical { color: var(--critique); }
+.etiquette.warning { color: var(--avertissement); }
+.etiquette.info { color: var(--information); }
+
+@media (max-width: 800px) {
+  .resume { grid-template-columns: 1fr; }
+  .compteurs { grid-template-columns: repeat(2, 1fr); }
+  .correction { grid-template-columns: 1fr; }
+}

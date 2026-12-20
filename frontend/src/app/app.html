@@ -1,0 +1,73 @@
+<!--
+  LXRAY Starter - Spring Boot + Angular
+  Auteur : El Mehdi Jouan - https://eljouan.com
+  Le cadre de l'application : le même que celui du rapport LXRAY.
+-->
+
+<!-- En-tête : le monogramme EJ, le nom LXRAY, le menu -->
+<header class="bandeau">
+  <div class="bandeau-contenu">
+    <a routerLink="/" class="marque">
+      <!-- Monogramme EJ, la marque de l'auteur -->
+      <svg class="monogramme" viewBox="0 0 960 536" role="img" aria-label="EJ">
+        <path d="M168 0H611V124H184A28 28 0 0 0 156 152V206H581V330H156V384A28 28 0 0 0 184 412H437V536H168A168 168 0 0 1 0 368V168A168 168 0 0 1 168 0Z" />
+        <path d="M501 412H748A56 56 0 0 0 804 356V120H960V368A168 168 0 0 1 792 536H501Z" />
+        <path d="M675 0H960V124H675Z" />
+      </svg>
+      <span class="trait"></span>
+      <span class="nom">
+        <strong>LXRAY</strong>
+        <small>{{ titre }}</small>
+      </span>
+    </a>
+    <nav>
+      <a routerLink="/" routerLinkActive="actif" [routerLinkActiveOptions]="{ exact: true }">Santé du serveur</a>
+      <a routerLink="/historique" routerLinkActive="actif">Historique</a>
+    </nav>
+  </div>
+</header>
+
+<main class="contenu">
+  <!-- Ici s'affiche la page qui correspond à l'adresse -->
+  <router-outlet />
+
+  <!-- Signature : qui a fait LXRAY, comment le joindre, sous quelle licence -->
+  <section class="signature">
+    <div class="signature-colonnes">
+      <div class="outil">
+        <svg class="monogramme" viewBox="0 0 960 536" role="img" aria-label="EJ">
+          <path d="M168 0H611V124H184A28 28 0 0 0 156 152V206H581V330H156V384A28 28 0 0 0 184 412H437V536H168A168 168 0 0 1 0 368V168A168 168 0 0 1 168 0Z" />
+          <path d="M501 412H748A56 56 0 0 0 804 356V120H960V368A168 168 0 0 1 792 536H501Z" />
+          <path d="M675 0H960V124H675Z" />
+        </svg>
+        <div>
+          <strong>LXRAY</strong>
+          <span>All Linux Flavours Servers Diagnostics</span>
+          <span>Starter Spring Boot + Angular</span>
+        </div>
+      </div>
+      <div>
+        <p class="rubrique">Conçu et développé par</p>
+        <p class="auteur">El Mehdi Jouan</p>
+        <p class="role">Senior System Administrator</p>
+      </div>
+      <div>
+        <p class="rubrique">Contact et mises à jour</p>
+        <ul class="liens">
+          <li><a href="mailto:ej@eljouan.com">ej&#64;eljouan.com</a></li>
+          <li><a href="https://eljouan.com/upstream/lxray/" target="_blank" rel="noopener">eljouan.com/upstream</a></li>
+          <li><a href="https://github.com/eljouan/lxray" target="_blank" rel="noopener">github.com/eljouan/lxray</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="licence">
+      Starter pack sous licence MIT. LXRAY et le paquet npm &#64;ejouan/lxray : LXRAY Free Use License.
+      Copyright © {{ annee }} El Mehdi Jouan. Tous droits réservés.
+    </p>
+  </section>
+</main>
+
+<footer class="pied">
+  <span>LXRAY Starter · Spring Boot + Angular · © {{ annee }} El Mehdi Jouan</span>
+  <span>Lecture seule. L'audit est fait sur le serveur ; rien ne quitte la machine.</span>
+</footer>

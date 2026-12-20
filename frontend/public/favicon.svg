@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EJ">
+  <rect width="64" height="64" rx="12" fill="#0b0b0c"/>
+  <g transform="translate(10 19.5) scale(0.0458)" fill="#ffffff">
+    <path d="M168 0H611V124H184A28 28 0 0 0 156 152V206H581V330H156V384A28 28 0 0 0 184 412H437V536H168A168 168 0 0 1 0 368V168A168 168 0 0 1 168 0Z"/>
+    <path d="M501 412H748A56 56 0 0 0 804 356V120H960V368A168 168 0 0 1 792 536H501Z"/>
+    <path d="M675 0H960V124H675Z"/>
+  </g>
+</svg>

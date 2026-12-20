@@ -1,0 +1,193 @@
+/*
+ * LXRAY Starter - Spring Boot + Angular
+ * Auteur : El Mehdi Jouan - https://eljouan.com
+ * Cadre de l'application : bandeau, contenu, signature, pied de page.
+ * Mêmes proportions que le rapport LXRAY.
+ */
+
+/* ---------- Bandeau ---------- */
+.bandeau {
+  background: var(--fond);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.bandeau-contenu {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+}
+
+/* Le monogramme EJ : tout blanc sur fond sombre */
+.monogramme {
+  height: 28px;
+  width: auto;
+  display: block;
+  fill: #ffffff;
+}
+
+.trait {
+  width: 1px;
+  height: 30px;
+  background: var(--texte-discret);
+  opacity: 0.45;
+}
+
+.nom {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1;
+}
+
+.nom strong {
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: #ffffff;
+}
+
+.nom small {
+  font-size: 11.5px;
+  letter-spacing: 0.03em;
+  color: var(--texte-discret);
+}
+
+.bandeau nav a {
+  color: var(--texte-discret);
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 0.92rem;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+
+.bandeau nav a.actif {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* ---------- Contenu ---------- */
+.contenu {
+  max-width: 1080px;
+  margin: 28px auto;
+  padding: 0 24px;
+}
+
+/* ---------- Signature ---------- */
+.signature {
+  background: var(--fond-carte);
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  padding: 24px 26px;
+  margin-top: 8px;
+}
+
+.signature-colonnes {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.outil {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.outil .monogramme {
+  height: 26px;
+}
+
+.outil strong {
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--texte-fort);
+}
+
+.outil span {
+  display: block;
+  font-size: 12px;
+  color: var(--texte-discret);
+  margin-top: 2px;
+}
+
+.signature p {
+  margin: 0;
+}
+
+.auteur {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--texte-fort);
+  margin-top: 4px !important;
+}
+
+.role {
+  color: var(--texte-discret);
+  font-size: 13px;
+}
+
+.liens {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: 13px;
+}
+
+.liens li {
+  padding: 2px 0;
+}
+
+.liens a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--bordure-forte);
+}
+
+.licence {
+  margin-top: 18px !important;
+  padding-top: 14px;
+  border-top: 1px solid var(--bordure);
+  font-size: 12px;
+  color: var(--texte-discret);
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  max-width: 1080px;
+  margin: 0 auto 36px;
+  padding: 14px 24px 0;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--texte-discret);
+  font-size: 12.5px;
+}
+
+.pied span:first-child {
+  border-top: 0;
+}
+
+.pied {
+  border-top: 1px solid var(--bordure-forte);
+  padding-top: 14px;
+}
+
+@media (max-width: 800px) {
+  .signature-colonnes {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}

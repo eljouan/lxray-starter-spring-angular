@@ -1,0 +1,51 @@
+# ==========================================================
+#  LXRAY Starter - Spring Boot + Angular
+#  Auteur : El Mehdi Jouan - https://eljouan.com
+#
+#  Deux façons de s'en servir :
+#
+#  1. Sur un vrai serveur Linux : seulement la base MySQL
+#         docker compose up -d
+#     (le service LXRAY tourne alors directement sur le serveur, voir le README)
+#
+#  2. Pour essayer sur son poste (Windows, macOS, Linux) : la base MySQL
+#     ET le service LXRAY dans un conteneur
+#         docker compose --profile essai up -d --build
+#
+#  La base créée s'appelle lxray_starter, son utilisateur lxray_app.
+#  Port 3306 par défaut ; si un MySQL tourne déjà sur ce port :
+#      DB_PORT=3307 docker compose up -d   (et DB_PORT=3307 pour Spring Boot)
+# ==========================================================
+services:
+
+  # La base MySQL : l'historique des audits
+  mysql:
+    image: mysql:8.4
+    container_name: lxray-starter-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: lxray_starter
+      MYSQL_USER: lxray_app
+      MYSQL_PASSWORD: ${DB_PASSWORD:-ChangezMoi_2026!}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    volumes:
+      - lxray-starter-donnees:/var/lib/mysql
+
+  # Le service LXRAY dans un conteneur : seulement avec "--profile essai".
+  # Il audite le conteneur lui-même, ce qui suffit pour voir le projet fonctionner.
+  lxray:
+    profiles: ["essai"]
+    build: ./lxray-service
+    container_name: lxray-starter-service
+    hostname: demo-server
+    restart: unless-stopped
+    environment:
+      # Le même secret que pour Spring Boot (variable de votre terminal)
+      LXRAY_SERVICE_TOKEN: ${LXRAY_SERVICE_TOKEN:-}
+    ports:
+      - "127.0.0.1:${LXRAY_SERVICE_PORT:-4100}:4100"
+
+volumes:
+  lxray-starter-donnees:
